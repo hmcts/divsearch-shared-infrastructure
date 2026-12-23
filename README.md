@@ -6,7 +6,7 @@ The CFT infrastructure pipeline supplies the target environment. For each target
 
 1. Onboard this repository to CFT Jenkins before running an environment plan. The pipeline supplies the subscription, backend and standard resource tags.
 2. Provision the shared infrastructure before the [frontend infrastructure](https://github.com/hmcts/divsearch-frontend/tree/master/infrastructure). The frontend Terraform provisions Azure Managed Redis and writes its connection settings into the shared vault.
-3. Populate the remaining application and CCD importer credentials in the vault, including a frontend session signing secret of at least 32 characters. The application charts specify their required secret names.
+3. Provision the service keys for `divsearch_case_api` and `divsearch_frontend` in `s2s-<environment>` before running the infrastructure plan. Terraform copies them to the product vault as `s2s-case-api-secret` and `frontend-s2s-secret`. Populate the remaining IDAM and CCD importer credentials using the names expected by the applications and pipeline.
 4. Follow the [CFT Flux workload identity setup](https://github.com/hmcts/cnp-flux-config/blob/master/docs/app-deployment-v2.md#workload-identity) for the `divsearch` service account. The Flux helper looks up the identity client ID in Azure. Preview reuses the AAT vault and identity.
 
 ## Validate locally
